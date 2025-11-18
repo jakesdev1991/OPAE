@@ -1,0 +1,23 @@
+# Ignore compiled executables
+opae_run
+opae_brain
+opae_oracle
+opae_console
+opae_gpu_run
+opae_mega_run
+opae_chaos_run
+scrutiny_protocol
+matrix_multiply
+vector_add
+
+# Ignore logs and datasets
+*.csv
+*.jsonl
+*.tar.gz
+
+# Ignore the massive library folder (We will provide a setup script instead)
+eigen3/
+
+# Keep the trained brain (Optional: Remove this line if you don't want to share the brain)
+!omega_brain.bin
+

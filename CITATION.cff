@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software or the Dimension 4 theory, please cite it as below."
+authors:
+- family-names: "See"
+  given-names: "Jacob"
+  email: "Jake.s.dev1991@gmail.com"
+title: "OPAE: Omega Protocol & Analysis Engine"
+version: 1.0.0
+date-released: 2025-11-17
+url: "https://github.com/YOUR_GITHUB_USERNAME/OPAE"
+abstract: "A GPU-accelerated framework validating the Dimension 4 Theory of Mass via Chain Overlap Density (CoD)."
+
