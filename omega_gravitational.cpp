@@ -38,12 +38,12 @@ public:
     }
 };
 
-int main() {
+int grav_main() {
     OmegaPhysics physics;
 
     // Create a time vector from 0.1 to 10.0 with 100 steps
     // (Equivalent to numpy.linspace(0.1, 10, 100))
-    Vector time = Vector::LinSpaced(100, 0.1, 10.0);
+    Vector time = Vector::LinSpaced(100000, 0.1, 1000.0);
 
     // Run the physics engine
     Vector result = physics.gw_chirp(time, 30.0, 35.0);

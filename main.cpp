@@ -9,13 +9,12 @@
 
 #include "opae_manager.h"
 #include "tensor.h"
-#include "omega_gpu.h"
+#include "omega_pure_gpu.h" // Using the Dimension 4 Engine
 #include "analysis.h" 
 #include "optimizer.h"
 
-// --- CONFIGURATION STRUCT ---
 struct AppConfig {
-    int mode = 0;       // 0=Manual, 1=Single, 2=Evolution
+    int mode = 0;
     double m1 = 0;
     double m2 = 0;
     double noise = 0;
@@ -23,17 +22,15 @@ struct AppConfig {
     bool loaded_from_file = false;
 };
 
-// --- CONFIG PARSER ---
 AppConfig load_config(const std::string& filename) {
     AppConfig config;
     std::ifstream file(filename);
-    if (!file.is_open()) return config; // Return empty if file missing
+    if (!file.is_open()) return config; 
 
     std::string line;
     while (std::getline(file, line)) {
         std::stringstream ss(line);
         std::string key, val_str;
-        
         if (std::getline(ss, key, '=') && std::getline(ss, val_str)) {
             if (key == "MODE") config.mode = std::stoi(val_str);
             else if (key == "MASS1") config.m1 = std::stod(val_str);
@@ -58,17 +55,14 @@ void save_waveform(const Eigen::VectorXd& wave, std::string filename) {
 int main() {
     OpaeManager::getInstance().init();
     std::cout << "\n==========================================" << std::endl;
-    std::cout << "   OPAE AUTOMATED COMMAND CENTER" << std::endl;
+    std::cout << "   OPAE: PURE OMEGA ENGINE (DIMENSION 4)" << std::endl;
     std::cout << "==========================================" << std::endl;
 
-    // 1. Try to load config file
     AppConfig config = load_config("opae_config.txt");
 
     if (config.loaded_from_file) {
-        std::cout << ">> CONFIG FILE DETECTED. AUTO-PILOT ENGAGED." << std::endl;
-        std::cout << "   Mode: " << config.mode << " | Noise: " << config.noise << std::endl;
+        std::cout << ">> AUTO-PILOT ENGAGED (Mode " << config.mode << ")" << std::endl;
     } else {
-        // Manual Fallback
         std::cout << "\nSelect Operation Mode:" << std::endl;
         std::cout << "1. SINGLE SIMULATION" << std::endl;
         std::cout << "2. EVOLUTIONARY OPTIMIZATION" << std::endl;
@@ -85,13 +79,14 @@ int main() {
         }
     }
 
-    // 2. EXECUTE BASED ON CONFIG
+    // --- MODE 1: SINGLE RUN ---
     if (config.mode == 1) {
-        std::cout << ">> Initializing Engine..." << std::endl;
-        OmegaGPU engine(100000, 0.0001f, (float)config.noise);
+        std::cout << ">> Initializing Dimension 4 Physics Kernel..." << std::endl;
+        OmegaPureGPU engine(100000, 0.0001f, (float)config.noise);
 
-        std::cout << ">> Running Physics Simulation (M1=" << config.m1 << ", M2=" << config.m2 << ")..." << std::endl;
-        Eigen::VectorXd wave = engine.gw_chirp(Eigen::VectorXd(), config.m1, config.m2);
+        std::cout << ">> Generating Spacetime (M1=" << config.m1 << ", M2=" << config.m2 << ")..." << std::endl;
+        
+        Eigen::VectorXd wave = engine.gw_chirp(Eigen::VectorXd::LinSpaced(100000, 0.1, 1000.0), config.m1, config.m2);
 
         double cod = InformationPhysics::compute_exact_cod(wave, 8);
         double entropy = InformationPhysics::compute_joint_entropy(wave);
@@ -102,13 +97,19 @@ int main() {
         std::cout << "Entropy:   " << entropy << std::endl;
         std::cout << "---------------------------------" << std::endl;
 
-        save_waveform(wave, "omega_single_run.csv");
+        save_waveform(wave, "omega_pure_run.csv");
     }
+    // --- MODE 2: EVOLUTION (RESTORED) ---
     else if (config.mode == 2) {
         std::cout << ">> Initializing Evolution (Gens: " << config.gens << ")..." << std::endl;
-        OmegaGPU engine(100000, 0.0001f, (float)config.noise);
+        
+        // Initialize Pure Omega Engine
+        OmegaPureGPU engine(100000, 0.0001f, (float)config.noise);
         
         UniversalOptimizer optimizer;
+        std::cout << ">> Starting Optimization Loop..." << std::endl;
+        
+        // Run Genetic Algorithm
         OptimizationResult best = optimizer.find_optimal_configuration(engine, config.gens);
 
         std::cout << "\n=== EVOLUTION COMPLETE ===" << std::endl;
@@ -116,7 +117,8 @@ int main() {
         std::cout << "Best Mass 2: " << best.mass_2 << std::endl;
         std::cout << "Max CoD:     " << best.coherence << std::endl;
         
-        Eigen::VectorXd winning_wave = engine.gw_chirp(Eigen::VectorXd(), best.mass_1, best.mass_2);
+        // Save the winner
+        Eigen::VectorXd winning_wave = engine.gw_chirp(Eigen::VectorXd::LinSpaced(100000, 0.1, 1000.0), best.mass_1, best.mass_2);
         save_waveform(winning_wave, "omega_evolution_winner.csv");
     }
 

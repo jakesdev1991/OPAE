@@ -11,7 +11,7 @@
 #include "omega_gpu.h"   
 #include "analysis.h"    
 
-int main() {
+int trainer_main() {
     std::cout << "=== OPAE: PINN TRAINING (COSMIC SCALE 1-5000) ===" << std::endl;
     
     OpaeManager::getInstance().init();

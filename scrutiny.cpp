@@ -25,7 +25,7 @@ public:
 
 void verify_causality() {
     ScrutinyProtocol auditor;
-    Vector time = Vector::LinSpaced(100, 0.1, 10.0);
+    Vector time = Vector::LinSpaced(100000, 0.1, 1000.0);
     Vector result = auditor.gw_chirp(time, 30.0, 30.0);
 
     // LAW 1: Output must exist for every moment of Input
@@ -35,7 +35,7 @@ void verify_causality() {
 
 void verify_reality() {
     ScrutinyProtocol auditor;
-    Vector time = Vector::LinSpaced(10, 0.1, 1.0);
+    Vector time = Vector::LinSpaced(100000, 0.1, 1000.0);
     Vector result = auditor.gw_chirp(time, 30.0, 30.0);
 
     // LAW 2: No "NaN" (Not a Number) allowed. Physics must be real.
@@ -43,7 +43,7 @@ void verify_reality() {
     std::cout << "[PASS] Reality Law: No computational anomalies (NaN) detected." << std::endl;
 }
 
-int main() {
+int scrutiny_main() {
     std::cout << "=== OPAE SCRUTINY PROTOCOL STARTED ===" << std::endl;
     verify_causality();
     verify_reality();

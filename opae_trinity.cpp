@@ -77,7 +77,7 @@ class Scrutiny {
 public:
     static bool audit_engine(OmegaEngine& engine, Ledger& ledger) {
         std::cout << "[Scrutiny] Auditing Engine Laws..." << std::endl;
-        Vector time = Vector::LinSpaced(50, 0.1, 1.0);
+        Vector time = Vector::LinSpaced(100000, 0.1, 1000.0);
         Vector result = engine.gw_chirp(time, 10.0, 10.0);
 
         if (result.size() != time.size()) { 
@@ -96,7 +96,7 @@ public:
 // ==========================================
 // MAIN EXECUTION (The Protocol)
 // ==========================================
-int main() {
+int trinity_main() {
     // 1. Initialize Ledger
     Ledger opae_ledger("ledger.jsonl");
     opae_ledger.log("System", "STARTUP", "OPAE Protocol V3.1 (Target: Exact CoD)");

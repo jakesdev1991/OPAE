@@ -5,7 +5,7 @@
 #include "tensor.h"
 #include "pinn.h"
 
-int main() {
+int deploy_main() {
     OpaeManager::getInstance().init();
     std::cout << "=== OPAE ORACLE: DEPLOYMENT MODE ===" << std::endl;
 
