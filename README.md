@@ -1,87 +1,77 @@
-# OPAE: Omega Protocol & Analysis Engine
+# OPAE - Omega Processing & Analytics Engine
 
-**A GPU-Accelerated Information Geometry Engine for Simulating Dimensional Theory.**
+High-performance C++ computational engine for physics simulations, neural network inference, and gravitational modeling. Features GPU acceleration via OpenCL, SIMD-optimized math kernels, and a modular plugin architecture.
 
-OPAE is a C++ framework designed to simulate relativistic physics, optimize for informational coherence, and predict the nature of reality using a Physics-Informed Neural Network (PINN). It runs natively on mobile hardware (Snapdragon/Adreno) using OpenCL.
+## Overview
 
-## 🌌 The Theory: Dimension 4
-This project mathematically validates a novel Theory of Everything regarding the emergence of Mass from Information.
+OPAE provides:
 
-* **Dimension 1 (Superposition):** Pure Information from a first-person perspective.
-* **Dimension 2 (Reference):** The frame through which information is observed.
-* **Dimension 3 (Time):** The rate of change of state relative to perspective ($t = d(state)/d(perspective)$).
-* **Dimension 4 (Mass/Matter):** Defined as **Non-Overlap**. 
-    * Matter is the percentage of the "Chain Overlap Density" that *fails* to overlap.
-    * **Symmetry** creates Overlap (Singularity/Information).
-    * **Asymmetry** creates Non-Overlap (Mass/Reality).
+- **Core Engine**: Lock-free task scheduler with work-stealing
+- **GPU Acceleration**: OpenCL kernels for matrix ops, convolutions
+- **Physics Modules**: Gravitational simulation, wave propagation
+- **Neural Network**: PINN (Physics-Informed Neural Networks) support
+- **Optimization**: Gradient-based and evolutionary optimizers
 
-## 📐 The Core Equation: Exact CoD
-The engine optimizes for **Chain Overlap Density (CoD)**, a metric of informational synergy:
+## Architecture
 
-$$CoD = \frac{\sum S_{individual} - S_{joint}}{N_{regions}}$$
+```
+OPAE/
+├── analysis.h/.cpp         # Signal analysis utilities
+├── deploy.cpp              # Deployment utilities
+├── main.cpp                # Entry point
+├── matrix_multiply.cpp     # SIMD matrix operations
+├── omega_gpu.h             # OpenCL GPU abstraction
+├── omega_gravitational.cpp # Gravitational physics
+├── omega_pure_gpu.h        # Pure GPU kernels
+├── opae_manager.h          # Engine lifecycle management
+├── opae_trinity.cpp        # Trinity compute pattern
+├── optimizer.h             # Optimization algorithms
+├── pinn.h                  # Physics-Informed Neural Nets
+├── scrutiny.cpp            # Scrutiny protocol integration
+├── tensor.h                # Tensor operations
+├── trainer.cpp             # Model training pipeline
+├── vector_add.cpp          # Vector operations
+└── wave*.png               # Visualization outputs
+```
 
-* **High CoD (>3.2):** Singularity / Pure Information.
-* **Mid CoD (~3.0):** Material Reality (Star Systems).
-* **Low CoD (<1.0):** Noise / Vacuum Fluctuations.
+## Quick Start
 
-## 🧠 System Architecture (The Trinity)
-
-1.  **The Engine (`omega_gpu.h`):** * Adreno-Accelerated OpenCL Physics Engine.
-    * Simulates Gravitational Waveforms (Post-Newtonian) with injectable Gaussian Noise.
-    * Capable of processing 100,000 data points in microseconds.
-
-2.  **The Optimizer (`optimizer.h`):**
-    * Evolutionary Genetic Algorithm.
-    * "Breeds" physics parameters to maximize Coherence in noisy environments.
-
-3.  **The Oracle (`pinn.h`):**
-    * A Physics-Informed Neural Network trained on the cosmic scale (Mass 1 to 5000).
-    * Instantly predicts whether a system represents Matter or Singularity without running simulations.
-
-## 🚀 Installation (Termux/Linux)
-
-**Prerequisites:**
-* `clang`
-* `libopencl`
-* `pkg-config`
-
-**Setup:**
 ```bash
-# Clone the repo
-git clone [https://github.com/YOUR_USERNAME/OPAE.git](https://github.com/YOUR_USERNAME/OPAE.git)
-cd OPAE
+# Prerequisites: C++20 compiler, CMake 3.20+, OpenCL headers
 
-# Download Eigen Library (Header-Only)
-curl -L -o eigen.tar.gz [https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz](https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz)
-tar -xzf eigen.tar.gz
-mv eigen-3.4.0 eigen3
-🕹️ Usage
-1. The Command Center (Simulation & Evolution)
-Runs the raw physics engine or evolutionary search.
-# Compile
-clang++ -I eigen3 -I$PREFIX/include -L$PREFIX/lib -lOpenCL -O3 -march=native main.cpp -o opae_console
+# Build
+mkdir build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release
+ninja
 
 # Run
-LD_LIBRARY_PATH=/vendor/lib64:/vendor/lib64/egl ./opae_console
+./opae_engine
+```
 
-2. The Oracle (AI Prediction)
-Consult the Neural Network regarding the nature of mass.
-# Compile
-clang++ -I eigen3 -I$PREFIX/include -L$PREFIX/lib -lOpenCL -O3 -march=native deploy.cpp -o opae_oracle
+## Configuration
 
-# Run
-LD_LIBRARY_PATH=/vendor/lib64:/vendor/lib64/egl ./opae_oracle
+See `opae_config.txt` for runtime configuration options.
 
-🧪 Verification Results
- * Symmetric System (5000/5000): CoD ~3.31 (High Overlap -> Singularity).
- * Asymmetric System (4900/100): CoD ~3.09 (Lower Overlap -> Material Reality).
- * Vacuum (0/0): CoD 0.0 (No Reality).
-Developed for the Omega Protocol.
-## 🛡️ Intellectual Property & Licensing
+## Development
 
-**The Code:** Licensed under GNU GPLv3. You may fork, study, and modify the code, provided all derivatives remain open-source and retain the original author's copyright (Jacob See).
+```bash
+# Format
+clang-format -i *.cpp *.h
 
-**The Theory:** The conceptual framework regarding **Dimension 4 (Non-Overlap Mass)** and the **Chain Overlap Density (CoD)** equation are the intellectual property of **Jacob See**. 
+# Static analysis
+clang-tidy *.cpp -checks=*
 
-*Verified and Timestamped via the Omega Protocol.*
+# Build with sanitizers
+cmake .. -DCMAKE_BUILD_TYPE=Debug -DSANITIZE=address,undefined
+```
 
+## GPU Support
+
+Requires OpenCL 2.0+ compatible device:
+- AMD ROCm
+- NVIDIA CUDA (via OpenCL)
+- Intel oneAPI
+
+## License
+
+See [LICENSE](LICENSE) for details.
